@@ -1,0 +1,90 @@
+
+class Department {
+   
+    private String deptName;
+    private String deptCode;
+
+    
+    public Department(String deptName, String deptCode) {
+        this.deptName = deptName;
+        this.deptCode = deptCode;
+    }
+
+  
+    public String getDeptName() {
+        return deptName;
+    }
+
+    public String getDeptCode() {
+        return deptCode;
+    }
+}
+
+
+class Student {
+    // private fields -> Encapsulation
+    private String name;
+    private int age;
+    private String studentId;
+    private double cgpa;
+
+    
+    public Student(String name, int age, String studentId, double cgpa) {
+        this.name = name;
+        this.age = age;
+        this.studentId = studentId;
+        this.cgpa = cgpa;
+    }
+
+    
+    public void displayStudentInfo() {
+        System.out.println("Name       : " + name);
+        System.out.println("Age        : " + age);
+        System.out.println("Student ID : " + studentId);
+        System.out.println("CGPA       : " + cgpa);
+    }
+}
+
+
+class University {
+    private String universityName;
+    private Department department;
+
+   
+    public University(String universityName, Department department) {
+        this.universityName = universityName;
+        this.department = department;
+    }
+
+    public void displayUniversityInfo() {
+        System.out.println("University : " + universityName);
+        System.out.println("Department : " + department.getDeptName() + " (" + department.getDeptCode() + ")");
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+
+       
+        Department cse = new Department("Computer Science & Engineering", "CSE");
+
+        
+        University myUniversity = new University("Daffodil International University", cse);
+
+       
+        Student s1 = new Student("Md.Sabit Munshi", 21, "253-15-755", 3.75);
+        Student s2 = new Student("Rahim khan", 20, "262-15-900", 3.90);
+
+        
+        System.out.println("University Info");
+        myUniversity.displayUniversityInfo();
+
+        
+        System.out.println("\nStudent 1 ");
+        s1.displayStudentInfo();
+
+        System.out.println("\nStudent 2");
+        s2.displayStudentInfo();
+    }
+}
